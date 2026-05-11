@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="磁力影院 - 在线播放磁力链接">
+    <meta name="theme-color" content="#0f0f0f">
+    <title>磁力影院 - HTML版本</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --primary-dark: #00a8cc;
+            --primary-light: #33ddff;
+            --accent: #ff6b35;
+            --dark: #0f0f0f;
+            --dark-light: #1a1a1a;
+            --dark-lighter: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 55, 55, 0.8);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--primary);
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+        }
+
+        .nav-btn:hover {
+            background: #374151;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--dark-light);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #374151;
+            margin-bottom: 24px;
+        }
+
+        /* Magnet Input */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section-title svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .input-field {
+            flex: 1;
+            background: var(--dark-lighter);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: #6b7280;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--dark-lighter);
+            color: #e5e7eb;
+            border: 1px solid #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: #374151;
+        }
+
+        .features {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .features span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .features span::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .features span:nth-child(1)::before {
+            background: #22c55e;
+        }
+
+        .features span:nth-child(2)::before {
+            background: #3b82f6;
+        }
+
+        .features span:nth-child(3)::before {
+            background: #a855f7;
+        }
+
+        /* Error Message */
+        .error-msg {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            color: #f87171;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            color: #9ca3af;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--primary);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* File List */
+        .file-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .file-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+        }
+
+        .file-header h3 svg {
+            color: var(--primary);
+        }
+
+        .file-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .file-stats span {
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--dark);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--dark-lighter);
+            border-radius: 12px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .file-item:hover {
+            background: #374151;
+            border-color: #4b5563;
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .file-icon.audio {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-meta {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .file-meta span {
+            color: var(--primary);
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .file-item:hover .file-actions {
+            opacity: 1;
+        }
+
+        .btn-icon {
+            padding: 8px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+        }
+
+        /* History */
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--dark-lighter);
+            border-radius: 12px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .history-item:hover {
+            background: #374151;
+        }
+
+        .history-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .history-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .history-name {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-meta {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-top: 4px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .history-item:hover .history-actions {
+            opacity: 1;
+        }
+
+        /* Player Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--dark-light);
+            border-bottom: 1px solid #374151;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .modal-title h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .modal-stats span {
+            color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            position: relative;
+        }
+
+        .modal-content video {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background: var(--dark-light);
+            border-top: 1px solid #374151;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .controls-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .controls-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .time {
+            font-size: 14px;
+            color: #9ca3af;
+            width: 50px;
+        }
+
+        .seek-bar {
+            flex: 1;
+            height: 8px;
+            background: #374151;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .seek-progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .seek-progress::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 320px;
+            background: var(--dark-light);
+            border-left: 1px solid #374151;
+            padding: 24px;
+            z-index: 110;
+            animation: slideIn 0.3s;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .settings-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .settings-section {
+            margin-bottom: 24px;
+        }
+
+        .settings-label {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .speed-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .speed-btn {
+            padding: 8px;
+            border-radius: 8px;
+            background: var(--dark-lighter);
+            border: none;
+            color: #e5e7eb;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .speed-btn:hover {
+            background: #374151;
+        }
+
+        .speed-btn.active {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 4px;
+            background: #374151;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 200;
+            background: var(--dark-light);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.1);
+            max-width: 400px;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toast-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(0, 212, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .toast-title {
+            font-weight: 600;
+        }
+
+        .toast-content {
+            font-size: 14px;
+            color: #9ca3af;
+            word-break: break-all;
+        }
+
+        .toast-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .toast-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Cache Manager */
+        .cache-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .cache-panel {
+            background: var(--dark-light);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid #374151;
+            animation: fadeIn 0.3s;
+        }
+
+        .cache-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .cache-body {
+            padding: 24px;
+        }
+
+        .cache-stat {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--dark-lighter);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cache-stat-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cache-stat-icon div {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(0, 212, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .cache-stat-info p {
+            font-weight: 500;
+        }
+
+        .cache-stat-info span {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .cache-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--dark-lighter);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .cache-item:hover {
+            background: #374151;
+        }
+
+        .cache-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #9ca3af;
+        }
+
+        .cache-item-info span {
+            color: #e5e7eb;
+        }
+
+        .cache-danger {
+            padding-top: 16px;
+            border-top: 1px solid #374151;
+            margin-top: 16px;
+        }
+
+        .cache-danger .btn {
+            width: 100%;
+            justify-content: center;
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .cache-danger .btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .cache-note {
+            font-size: 12px;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .features {
+                flex-wrap: wrap;
+            }
+            
+            .file-actions {
+                opacity: 1;
+            }
+            
+            .history-actions {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polygon points="10,8 16,12 10,16"/>
+                </svg>
+                <div class="logo-text">
+                    <h1>磁力影院</h1>
+                    <p>在线播放 · 流畅体验</p>
+                </div>
+            </div>
+            <div>
+                <button class="nav-btn" onclick="toggleCacheManager()">
+                    <span>🗑️</span> 缓存管理
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Magnet Input -->
+        <div class="card">
+            <div class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 12a8 8 0 0 1 16 0"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span>磁力链接</span>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="magnetInput" class="input-field" placeholder="粘贴或输入磁力链接 (magnet:?xt=urn:btih:...)">
+                <button class="btn btn-secondary" onclick="pasteFromClipboard()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    粘贴
+                </button>
+                <button class="btn btn-primary" onclick="parseMagnet()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    解析
+                </button>
+            </div>
+            
+            <div id="errorContainer"></div>
+            
+            <div class="features">
+                <span>自动检测剪贴板</span>
+                <span>支持 BT 种子</span>
+                <span>即时流播放</span>
+            </div>
+        </div>
+
+        <!-- File List -->
+        <div id="fileListContainer"></div>
+
+        <!-- History -->
+        <div id="historyContainer"></div>
+    </main>
+
+    <!-- Player Modal -->
+    <div id="playerModal" class="modal-overlay hidden">
+        <div class="modal-header">
+            <div class="modal-title">
+                <button class="btn-icon" onclick="closePlayer()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <h2 id="playerTitle">视频播放</h2>
+            </div>
+            <div class="modal-stats">
+                <span id="playerFileSize">0 MB</span>
+                <span id="playerPeers">0 peers</span>
+                <span id="playerProgress">0%</span>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="downloadCurrentFile()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    下载
+                </button>
+                <button class="btn-icon" onclick="requestPiP()" title="画中画">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <rect x="12" y="9" width="8" height="6" rx="1"/>
+                    </svg>
+                </button>
+                <button class="btn-icon" onclick="toggleFullscreen()" title="全屏">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 3 21 3 21 9"/>
+                        <polyline points="9 21 3 21 3 15"/>
+                        <line x1="21" y1="3" x2="14" y2="10"/>
+                        <line x1="3" y1="21" x2="10" y2="14"/>
+                    </svg>
+                </button>
+                <button class="btn-icon" onclick="toggleSettings()" title="设置">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="modal-content">
+            <video id="videoPlayer" controls autoplay playsinline></video>
+            <div id="videoLoading" class="loading-overlay">
+                <div class="loading-spinner"></div>
+                <p>正在加载视频...</p>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <div class="controls-left">
+                <button class="btn-icon" onclick="skipBack()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="19 20 9 12 19 4 19 20"/>
+                        <line x1="5" y1="19" x2="5" y2="5"/>
+                    </svg>
+                </button>
+                <button class="btn-icon" onclick="togglePlay()" id="playBtn" style="padding: 12px; background: var(--primary); color: var(--dark); border-radius: 50%;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="6" y="4" width="4" height="16"/>
+                        <rect x="14" y="4" width="4" height="16"/>
+                    </svg>
+                </button>
+                <button class="btn-icon" onclick="skipForward()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 4 15 12 5 20 5 4"/>
+                        <line x1="19" y1="5" x2="19" y2="19"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="controls-center">
+                <span class="time" id="currentTime">00:00</span>
+                <div class="seek-bar" onclick="seekTo(event)">
+                    <div class="seek-progress" id="seekProgress" style="width: 0%"></div>
+                </div>
+                <span class="time" id="duration">00:00</span>
+            </div>
+            
+            <div class="controls-right">
+                <button id="speedDisplay" onclick="toggleSpeedMenu()" style="background: none; border: none; color: #9ca3af; cursor: pointer;">
+                    1x
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel hidden">
+        <h3 class="settings-title">播放设置</h3>
+        
+        <div class="settings-section">
+            <label class="settings-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                播放速度
+            </label>
+            <div class="speed-grid">
+                <button class="speed-btn" onclick="setSpeed(0.5)">0.5x</button>
+                <button class="speed-btn" onclick="setSpeed(0.75)">0.75x</button>
+                <button class="speed-btn active" onclick="setSpeed(1)">1x</button>
+                <button class="speed-btn" onclick="setSpeed(1.25)">1.25x</button>
+                <button class="speed-btn" onclick="setSpeed(1.5)">1.5x</button>
+                <button class="speed-btn" onclick="setSpeed(2)">2x</button>
+                <button class="speed-btn" onclick="setSpeed(2.5)">2.5x</button>
+                <button class="speed-btn" onclick="setSpeed(3)">3x</button>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <label class="settings-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                音量
+            </label>
+            <div class="volume-control">
+                <button class="btn-icon" onclick="toggleMute()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                </button>
+                <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" onchange="setVolume(this.value)">
+                <span style="width: 40px; text-align: right;">100%</span>
+            </div>
+        </div>
+        
+        <button class="btn btn-secondary" onclick="toggleSettings()" style="width: 100%; justify-content: center; margin-top: 24px;">
+            关闭
+        </button>
+    </div>
+
+    <!-- Clipboard Toast -->
+    <div id="clipboardToast" class="toast hidden">
+        <div class="toast-header">
+            <div class="toast-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+            </div>
+            <div>
+                <p class="toast-title">检测到磁力链接</p>
+            </div>
+        </div>
+        <p class="toast-content" id="toastMagnet"></p>
+        <div class="toast-actions">
+            <button class="btn btn-secondary" onclick="dismissToast()">忽略</button>
+            <button class="btn btn-primary" onclick="useClipboardMagnet()">使用</button>
+        </div>
+    </div>
+
+    <!-- Cache Manager Modal -->
+    <div id="cacheManager" class="cache-modal hidden">
+        <div class="cache-panel">
+            <div class="cache-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                    </svg>
+                    <h2 style="font-size: 20px; font-weight: 700;">缓存管理</h2>
+                </div>
+                <button class="btn-icon" onclick="toggleCacheManager()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="cache-body">
+                <div class="cache-stat">
+                    <div class="cache-stat-icon">
+                        <div>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p>存储使用</p>
+                            <span id="cacheSize">计算中...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cache-item" onclick="clearHistory()">
+                    <div class="cache-item-info">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <div>
+                            <p>历史记录</p>
+                            <span id="historyCount">0 条记录</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 8px 16px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="cache-danger">
+                    <button class="btn" onclick="clearAllData()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        清空所有数据
+                    </button>
+                    <p class="cache-note">此操作将清除所有历史记录、设置和缓存数据</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WebTorrent Library -->
+    <script src="https://cdn.jsdelivr.net/npm/webtorrent@latest/webtorrent.min.js"></script>
+    
+    <script>
+        // State
+        let client = null;
+        let torrent = null;
+        let files = [];
+        let currentFileIndex = -1;
+        let currentMagnet = '';
+        let isPlaying = false;
+        let speed = 1;
+        let volume = 1;
+        let detectedMagnet = '';
+        let clipboardCheckInterval = null;
+
+        // Initialize
+        function init() {
+            loadHistory();
+            updateCacheDisplay();
+            startClipboardMonitoring();
+            renderHistory();
+            
+            // Initialize WebTorrent
+            if (typeof WebTorrent !== 'undefined') {
+                client = new WebTorrent({
+                    maxConns: 100
+                });
+                console.log('WebTorrent initialized');
+            } else {
+                console.error('WebTorrent not loaded');
+            }
+            
+            // Video player events
+            const video = document.getElementById('videoPlayer');
+            video.addEventListener('timeupdate', updateProgress);
+            video.addEventListener('loadedmetadata', () => {
+                document.getElementById('duration').textContent = formatTime(video.duration);
+                document.getElementById('videoLoading').classList.add('hidden');
+            });
+            video.addEventListener('play', () => {
+                isPlaying = true;
+                updatePlayButton();
+            });
+            video.addEventListener('pause', () => {
+                isPlaying = false;
+                updatePlayButton();
+            });
+            video.addEventListener('ended', () => {
+                isPlaying = false;
+                updatePlayButton();
+            });
+        }
+
+        // Clipboard Monitoring
+        function startClipboardMonitoring() {
+            clipboardCheckInterval = setInterval(checkClipboard, 2000);
+        }
+
+        async function checkClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text && text.includes('magnet:')) {
+                    const magnetMatch = text.match(/magnet:\?[^"'>\s]+/);
+                    if (magnetMatch && magnetMatch[0] !== detectedMagnet) {
+                        detectedMagnet = magnetMatch[0];
+                        showClipboardToast(detectedMagnet);
+                    }
+                }
+            } catch (err) {
+                // Clipboard access denied
+            }
+        }
+
+        function showClipboardToast(magnet) {
+            document.getElementById('toastMagnet').textContent = magnet.slice(0, 60) + '...';
+            document.getElementById('clipboardToast').classList.remove('hidden');
+        }
+
+        function dismissToast() {
+            document.getElementById('clipboardToast').classList.add('hidden');
+        }
+
+        function useClipboardMagnet() {
+            document.getElementById('magnetInput').value = detectedMagnet;
+            dismissToast();
+            parseMagnet();
+        }
+
+        // Paste from Clipboard
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('magnetInput').value = text;
+            } catch (err) {
+                showError('无法访问剪贴板');
+            }
+        }
+
+        // Parse Magnet
+        function parseMagnet() {
+            const input = document.getElementById('magnetInput').value.trim();
+            
+            if (!input) {
+                showError('请输入磁力链接');
+                return;
+            }
+            
+            if (!input.includes('magnet:')) {
+                showError('无效的磁力链接格式');
+                return;
+            }
+            
+            currentMagnet = input;
+            clearError();
+            
+            // Show loading
+            renderFileListLoading();
+            
+            if (!client) {
+                showError('WebTorrent 未初始化，请刷新页面');
+                return;
+            }
+            
+            // Destroy previous torrent
+            if (torrent) {
+                torrent.destroy();
+                torrent = null;
+            }
+            
+            // Add new torrent
+            torrent = client.add(input, { autoStart: true });
+            
+            torrent.on('metadata', () => {
+                files = torrent.files.map((file, index) => ({
+                    name: file.name,
+                    length: file.length,
+                    type: getFileType(file.name),
+                    index,
+                    ready: false,
+                    progress: 0
+                }));
+                
+                renderFileList();
+                addToHistory(torrent.infoHash, input, torrent.name, files.length);
+            });
+            
+            torrent.on('download', () => {
+                updateDownloadProgress();
+            });
+            
+            torrent.on('error', (err) => {
+                showError('解析失败: ' + err.message);
+            });
+        }
+
+        function updateDownloadProgress() {
+            if (!torrent) return;
+            
+            const progress = (torrent.progress * 100).toFixed(1);
+            const peers = torrent.numPeers;
+            const speed = formatSpeed(torrent.downloadSpeed);
+            
+            // Update file list progress
+            torrent.files.forEach((file, index) => {
+                const fileEl = document.querySelector(`[data-file-index="${index}"]`);
+                if (fileEl) {
+                    const progressEl = fileEl.querySelector('.file-progress');
+                    if (progressEl) {
+                        progressEl.textContent = (file.progress * 100).toFixed(1) + '%';
+                    }
+                }
+            });
+            
+            // Update header stats
+            document.getElementById('playerPeers').textContent = peers + ' peers';
+            document.getElementById('playerProgress').textContent = progress + '%';
+        }
+
+        // Get Stream URL
+        function getStreamUrl(fileIndex) {
+            if (!torrent || !torrent.files[fileIndex]) return '';
+            
+            let url = '';
+            torrent.files[fileIndex].getBlobURL((err, blobUrl) => {
+                if (!err && blobUrl) {
+                    url = blobUrl;
+                }
+            });
+            return url;
+        }
+
+        // Play File
+        function playFile(index) {
+            if (!torrent || !torrent.files[index]) return;
+            
+            currentFileIndex = index;
+            const file = torrent.files[index];
+            
+            document.getElementById('playerTitle').textContent = file.name;
+            document.getElementById('playerFileSize').textContent = formatFileSize(file.length);
+            document.getElementById('videoLoading').classList.remove('hidden');
+            
+            file.getBlobURL((err, url) => {
+                if (err) {
+                    showError('无法加载视频');
+                    return;
+                }
+                
+                const video = document.getElementById('videoPlayer');
+                video.src = url;
+                video.playbackRate = speed;
+                video.volume = volume;
+                
+                document.getElementById('playerModal').classList.remove('hidden');
+            });
+        }
+
+        // Download File
+        function downloadFile(index) {
+            if (!torrent || !torrent.files[index]) return;
+            torrent.files[index].download();
+        }
+
+        // Player Controls
+        function closePlayer() {
+            const video = document.getElementById('videoPlayer');
+            video.pause();
+            video.src = '';
+            document.getElementById('playerModal').classList.add('hidden');
+        }
+
+        function togglePlay() {
+            const video = document.getElementById('videoPlayer');
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+
+        function updatePlayButton() {
+            const btn = document.getElementById('playBtn');
+            if (isPlaying) {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+            } else {
+                btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+            }
+        }
+
+        function skipBack() {
+            const video = document.getElementById('videoPlayer');
+            video.currentTime = Math.max(0, video.currentTime - 10);
+        }
+
+        function skipForward() {
+            const video = document.getElementById('videoPlayer');
+            video.currentTime = Math.min(video.duration, video.currentTime + 10);
+        }
+
+        function seekTo(event) {
+            const video = document.getElementById('videoPlayer');
+            const bar = event.currentTarget;
+            const rect = bar.getBoundingClientRect();
+            const percent = (event.clientX - rect.left) / rect.width;
+            video.currentTime = percent * video.duration;
+        }
+
+        function updateProgress() {
+            const video = document.getElementById('videoPlayer');
+            const percent = (video.currentTime / video.duration) * 100;
+            document.getElementById('seekProgress').style.width = percent + '%';
+            document.getElementById('currentTime').textContent = formatTime(video.currentTime);
+        }
+
+        function setSpeed(newSpeed) {
+            speed = newSpeed;
+            const video = document.getElementById('videoPlayer');
+            video.playbackRate = newSpeed;
+            document.getElementById('speedDisplay').textContent = newSpeed + 'x';
+            
+            // Update buttons
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === newSpeed + 'x') {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function setVolume(newVolume) {
+            volume = newVolume;
+            const video = document.getElementById('videoPlayer');
+            video.volume = newVolume;
+        }
+
+        function toggleMute() {
+            const video = document.getElementById('videoPlayer');
+            video.muted = !video.muted;
+        }
+
+        function toggleSettings() {
+            document.getElementById('settingsPanel').classList.toggle('hidden');
+        }
+
+        function toggleSpeedMenu() {
+            document.getElementById('settingsPanel').classList.remove('hidden');
+        }
+
+        async function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function requestPiP() {
+            try {
+                const video = document.getElementById('videoPlayer');
+                if (document.pictureInPictureElement) {
+                    await document.exitPictureInPicture();
+                } else {
+                    await video.requestPictureInPicture();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function downloadCurrentFile() {
+            if (currentFileIndex >= 0) {
+                downloadFile(currentFileIndex);
+            }
+        }
+
+        // History Management
+        function getHistory() {
+            const history = localStorage.getItem('magnetPlayerHistory');
+            return history ? JSON.parse(history) : [];
+        }
+
+        function saveHistory(history) {
+            localStorage.setItem('magnetPlayerHistory', JSON.stringify(history));
+        }
+
+        function addToHistory(id, magnet, name, fileCount) {
+            const history = getHistory();
+            const existing = history.findIndex(h => h.magnet === magnet);
+            
+            if (existing >= 0) {
+                history[existing].timestamp = Date.now();
+            } else {
+                history.unshift({
+                    id,
+                    magnet,
+                    name,
+                    timestamp: Date.now(),
+                    fileCount
+                });
+            }
+            
+            // Keep only last 50
+            if (history.length > 50) {
+                history.pop();
+            }
+            
+            saveHistory(history);
+            renderHistory();
+            updateCacheDisplay();
+        }
+
+        function removeFromHistory(id) {
+            const history = getHistory().filter(h => h.id !== id);
+            saveHistory(history);
+            renderHistory();
+            updateCacheDisplay();
+        }
+
+        function clearHistory() {
+            saveHistory([]);
+            renderHistory();
+            updateCacheDisplay();
+            toggleCacheManager();
+        }
+
+        function loadHistory() {
+            renderHistory();
+        }
+
+        function playFromHistory(magnet) {
+            document.getElementById('magnetInput').value = magnet;
+            parseMagnet();
+        }
+
+        // Render Functions
+        function renderFileListLoading() {
+            const container = document.getElementById('fileListContainer');
+            container.innerHTML = `
+                <div class="card">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>正在获取文件信息...</p>
+                        <p style="font-size: 14px; margin-top: 8px;">首次解析可能需要一些时间</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFileList() {
+            const container = document.getElementById('fileListContainer');
+            
+            if (!torrent || files.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            const videoFiles = files.filter(f => f.type === 'video');
+            const otherFiles = files.filter(f => f.type !== 'video');
+            
+            let html = `
+                <div class="card">
+                    <div class="file-header">
+                        <h3>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            ${torrent.name}
+                        </h3>
+                        <div class="file-stats">
+                            <span>${files.length} 个文件</span>
+                            <span>${torrent.numPeers} peers</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(torrent.progress * 100).toFixed(1)}%"></div>
+                    </div>
+                </div>
+            `;
+            
+            if (videoFiles.length > 0) {
+                html += `
+                    <div class="card">
+                        <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-weight: 600;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                            视频文件 (${videoFiles.length})
+                        </h4>
+                        <div class="file-list">
+                `;
+                
+                videoFiles.forEach(file => {
+                    html += renderFileItem(file, true);
+                });
+                
+                html += '</div></div>';
+            }
+            
+            if (otherFiles.length > 0) {
+                html += `
+                    <div class="card">
+                        <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-weight: 600; color: #9ca3af;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            其他文件 (${otherFiles.length})
+                        </h4>
+                        <div class="file-list">
+                `;
+                
+                otherFiles.forEach(file => {
+                    html += renderFileItem(file, false);
+                });
+                
+                html += '</div></div>';
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function renderFileItem(file, isPlayable) {
+            const iconClass = file.type === 'audio' ? 'audio' : '';
+            const icon = file.type === 'video' ? 
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>' :
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+            
+            return `
+                <div class="file-item" data-file-index="${file.index}">
+                    <div class="file-icon ${iconClass}">${icon}</div>
+                    <div class="file-info">
+                        <p class="file-name">${file.name}</p>
+                        <p class="file-meta">
+                            <span>${formatFileSize(file.length)}</span>
+                            <span class="file-progress">${file.progress ? file.progress.toFixed(1) + '%' : ''}</span>
+                        </p>
+                    </div>
+                    <div class="file-actions">
+                        ${isPlayable ? `<button class="btn btn-primary" style="padding: 8px 16px;" onclick="playFile(${file.index})">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            播放
+                        </button>` : ''}
+                        <button class="btn btn-secondary" style="padding: 8px;" onclick="downloadFile(${file.index})">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('historyContainer');
+            const history = getHistory();
+            
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="section-title">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span>播放历史</span>
+                        </div>
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <p>暂无播放历史</p>
+                            <p style="font-size: 14px; margin-top: 8px;">解析磁力链接后会自动记录</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `
+                <div class="card">
+                    <div class="section-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>播放历史</span>
+                        <span style="padding: 2px 8px; background: rgba(0, 212, 255, 0.2); color: var(--primary); font-size: 12px; border-radius: 4px; margin-left: 8px;">${history.length}</span>
+                    </div>
+                    <div class="file-list">
+            `;
+            
+            history.forEach(item => {
+                html += `
+                    <div class="history-item">
+                        <div class="history-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <div class="history-info">
+                            <p class="history-name">${item.name}</p>
+                            <div class="history-meta">
+                                <span>${formatTimeAgo(item.timestamp)}</span>
+                                <span>${item.fileCount} 个文件</span>
+                            </div>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn-icon" onclick="event.stopPropagation(); removeFromHistory('${item.id}')" title="删除">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn-primary" style="padding: 8px 16px;" onclick="playFromHistory('${item.magnet}')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                播放
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div></div>';
+            container.innerHTML = html;
+        }
+
+        // Error Handling
+        function showError(message) {
+            const container = document.getElementById('errorContainer');
+            container.innerHTML = `
+                <div class="error-msg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <div>
+                        <p style="font-weight: 600;">解析失败</p>
+                        <p style="font-size: 14px; margin-top: 4px; opacity: 0.8;">${message}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function clearError() {
+            document.getElementById('errorContainer').innerHTML = '';
+        }
+
+        // Cache Manager
+        function toggleCacheManager() {
+            document.getElementById('cacheManager').classList.toggle('hidden');
+        }
+
+        function updateCacheDisplay() {
+            const history = getHistory();
+            document.getElementById('historyCount').textContent = history.length + ' 条记录';
+            
+            // Estimate cache size
+            const size = new Blob([JSON.stringify(history)]).size;
+            document.getElementById('cacheSize').textContent = (size / 1024).toFixed(2) + ' KB (预估)';
+        }
+
+        function clearAllData() {
+            if (confirm('确定要清空所有数据吗？此操作不可撤销。')) {
+                localStorage.clear();
+                history.go(0);
+            }
+        }
+
+        // Utility Functions
+        function getFileType(filename) {
+            const ext = filename.split('.').pop()?.toLowerCase() || '';
+            const videoExts = ['mp4', 'mkv', 'avi', 'mov', 'wmv', 'flv', 'webm', 'm4v', 'mpg', 'mpeg', '3gp', 'ogv'];
+            const audioExts = ['mp3', 'wav', 'ogg', 'flac', 'aac', 'm4a', 'wma'];
+            
+            if (videoExts.includes(ext)) return 'video';
+            if (audioExts.includes(ext)) return 'audio';
+            return 'other';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function formatSpeed(bytesPerSecond) {
+            if (bytesPerSecond === 0) return '0 B/s';
+            const k = 1024;
+            const sizes = ['B/s', 'KB/s', 'MB/s', 'GB/s'];
+            const i = Math.floor(Math.log(bytesPerSecond) / Math.log(k));
+            return parseFloat((bytesPerSecond / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function formatTime(seconds) {
+            if (!seconds || !isFinite(seconds)) return '00:00';
+            const hours = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            
+            if (hours > 0) {
+                return `${hours}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function formatTimeAgo(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (minutes < 1) return '刚刚';
+            if (minutes < 60) return minutes + ' 分钟前';
+            if (hours < 24) return hours + ' 小时前';
+            if (days < 7) return days + ' 天前';
+            return new Date(timestamp).toLocaleDateString('zh-CN');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
